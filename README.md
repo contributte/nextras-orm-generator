@@ -18,17 +18,7 @@
 Website 🚀 <a href="https://contributte.org">contributte.org</a> | Contact 👨🏻‍💻 <a href="https://f3l1x.io">f3l1x.io</a> | Twitter 🐦 <a href="https://twitter.com/contributte">@contributte</a>
 </p>
 
-## Usage
-
-To install the latest version of `contributte/nextras-orm-generator` use [Composer](https://getcomposer.org).
-
-```bash
-composer require contributte/nextras-orm-generator
-```
-
-## Documentation
-
-For details on how to use this package, check out our [documentation](.docs).
+Generate Nextras ORM entities from an existing database schema with configurable output for together or separated model layouts.
 
 ## Versions
 
@@ -37,11 +27,65 @@ For details on how to use this package, check out our [documentation](.docs).
 | dev         | `^0.7`  | `master` | `>= 8.1` |
 | stable      | `^0.6`  | `master` | `>= 8.1` |
 
+## Installation
+
+To install the latest version of `contributte/nextras-orm-generator` use [Composer](https://getcomposer.org).
+
+```bash
+composer require --dev contributte/nextras-orm-generator
+```
+
+This script does not need to be part of your project, so you can install it anywhere you like and provide a path to the desired directory where entities will be generated.
+
+## Usage
+
+### Generate All Entities Together
+
+```php
+$config = [
+	'output' => __DIR__ . '/model/together',
+	// Other options
+];
+$factory = new SimpleFactory(
+	new TogetherConfig($config),
+	new DatabaseAnalyser('mysql:host=127.0.0.1;dbname=nextras_orm_generator', 'root')
+);
+
+$factory->create()->generate();
+```
+
+### Generate Entities Separately
+
+```php
+$config = [
+	'output' => __DIR__ . '/model/separated',
+	// Other options
+];
+$factory = new SimpleFactory(
+	new SeparateConfig($config),
+	new DatabaseAnalyser('mysql:host=127.0.0.1;dbname=nextras_orm_generator', 'root')
+);
+
+$factory->create()->generate();
+```
+
+You can also see example in our playground at [contributte/playground](https://github.com/contributte/playground/tree/master/nextras-orm-generator).
+
+To try the bundled SQLite example locally, run:
+
+```bash
+php examples/together.php
+```
+
+## Configuration
+
+This tool is highly configurable. Take a look at [configuration classes](src/Config) for list of all available options.
+
 ## Development
 
 See [how to contribute](https://contributte.org/contributing.html) to this package.
 
-This package is currently maintaining by these authors.
+This package is currently maintained by these authors.
 
 <a href="https://github.com/f3l1x">
   <img width="80" height="80" src="https://avatars2.githubusercontent.com/u/538058?v=3&s=80">
